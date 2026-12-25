@@ -13,7 +13,6 @@ on:
       - "params.yaml"
   schedule:  # Task C: every night at 02:00 in Tunis (UTC+1), GitHub reads it as UTC
     - cron: "0 1 * * *"
-    - cron: "*/10 * * * *"  # temporary, to test the timer
 
 jobs:
   train:
