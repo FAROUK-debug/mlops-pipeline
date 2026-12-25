@@ -1,8 +1,19 @@
 name: train
 
 on:
-  push:
+  workflow_dispatch:  # Task A: "Run workflow" button in the Actions tab
+  push:  # Task B: only when the data or the training code changes
     branches: [main]
+    paths:
+      - "data/**"
+      - "src/data/**"
+      - "src/__init__.py"
+      - "src/train.py"
+      - "train_one_model.py"
+      - "params.yaml"
+  schedule:  # Task C: every night at 02:00 in Tunis (UTC+1), GitHub reads it as UTC
+    - cron: "0 1 * * *"
+    - cron: "*/10 * * * *"  # temporary, to test the timer
 
 jobs:
   train:
