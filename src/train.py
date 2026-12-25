@@ -11,11 +11,17 @@ from sklearn.preprocessing import StandardScaler
 from src import ROOT, TARGET, load_params
 
 
+def build_model(p: dict):
+    # sick_weight 2 = missing a sick patient costs twice as much as a false alarm
+    weights = {0: 1, 1: p.get("sick_weight", 1)}
+    return make_pipeline(StandardScaler(), LogisticRegression(C=p["C"], class_weight=weights, max_iter=p["max_iter"]))
+
+
 def train(train_df: pd.DataFrame, test_df: pd.DataFrame, p: dict):
     # one-hot whatever text is left (encoding "none"), with the same columns for train and test
     X_train = pd.get_dummies(train_df.drop(columns=TARGET), dtype=int)
     X_test = pd.get_dummies(test_df.drop(columns=TARGET), dtype=int).reindex(columns=X_train.columns, fill_value=0)
-    model = make_pipeline(StandardScaler(), LogisticRegression(C=p["C"], max_iter=p["max_iter"]))
+    model = build_model(p)
     model.fit(X_train, train_df[TARGET])
     pred = model.predict(X_test)
     y = test_df[TARGET]

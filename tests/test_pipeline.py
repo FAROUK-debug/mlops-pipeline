@@ -30,7 +30,14 @@ def test_raw_is_untouched():
     pd.testing.assert_frame_equal(RAW, before)
 
 
+def test_sick_weight_catches_more_patients():
+    tr, te = split(clean(RAW, {"missing": "median", "encoding": "one-hot"}), {"test_size": 0.2, "seed": 0})
+    recall = [train(tr, te, {"C": 0.03, "max_iter": 1000, "sick_weight": w})[1]["recall"] for w in (1, 5)]
+    assert recall[1] > recall[0], recall
+
+
 if __name__ == "__main__":
     test_every_combination_trains()
     test_raw_is_untouched()
+    test_sick_weight_catches_more_patients()
     print("ok")

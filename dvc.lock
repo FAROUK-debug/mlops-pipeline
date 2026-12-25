@@ -60,19 +60,20 @@ stages:
       size: 13788
     - path: src/train.py
       hash: md5
-      md5: eae9d60b5299b4a5de4ffe3cccaab7fe
-      size: 1582
+      md5: 2742aabfd220854068d603377f02b5a6
+      size: 1789
     params:
       params.yaml:
         train:
-          C: 1.0
+          C: 0.03
+          sick_weight: 2
           max_iter: 1000
     outs:
     - path: metrics.json
       hash: md5
-      md5: 1a72bd1771d9baeb1aeda377cc486246
-      size: 64
+      md5: 4c071c9d895d0e9870357421ae07b627
+      size: 61
     - path: models/model.pkl
       hash: md5
-      md5: 39e2dd250679b7c567f756186e22ca10
-      size: 2176
+      md5: fde916932de24101ba81198680b2d595
+      size: 2187

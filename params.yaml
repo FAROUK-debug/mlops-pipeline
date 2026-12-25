@@ -6,5 +6,6 @@ split:
   test_size: 0.2
   seed: 42
 train:
-  C: 1.0
+  C: 0.03           # chosen with python -m src.compare_models
+  sick_weight: 2    # above 1, the model catches more sick patients but gives more false alarms
   max_iter: 1000
