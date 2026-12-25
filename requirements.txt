@@ -2,5 +2,5 @@ streamlit
 pandas
 scikit-learn
 pyyaml
-dvc
+dvc[s3]
 pytest

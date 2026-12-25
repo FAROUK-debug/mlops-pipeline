@@ -1,4 +1,8 @@
 [core]
-    remote = localremote
+    remote = b2
 ['remote "localremote"']
     url = ../../dvc-storage/mlops-pipeline
+['remote "b2"']
+    url = s3://heart-dvc-2026-4817/heart
+    endpointurl = https://s3.eu-central-003.backblazeb2.com
+    region = eu-central-003
