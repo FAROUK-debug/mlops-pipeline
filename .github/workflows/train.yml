@@ -3,7 +3,7 @@ name: train
 on:
   workflow_dispatch:  # Task A: "Run workflow" button in the Actions tab
   push:  # Task B: only when the data or the training code changes
-    branches: [main]
+    branches: [main, data-test]
     paths:
       - "data/**"
       - "src/data/**"
