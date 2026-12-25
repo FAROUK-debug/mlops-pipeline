@@ -2,7 +2,7 @@ name: train
 
 on:
   push:
-    branches: [main]
+    branches: [main, break-test]
 
 jobs:
   train:
