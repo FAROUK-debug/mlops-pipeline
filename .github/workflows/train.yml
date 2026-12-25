@@ -19,6 +19,8 @@ jobs:
           AWS_ACCESS_KEY_ID: ${{ secrets.B2_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.B2_APPLICATION_KEY }}
         run: |
+          # remove the spaces and line breaks that a copy-paste can add to a secret
+          export AWS_ACCESS_KEY_ID=$(echo $AWS_ACCESS_KEY_ID) AWS_SECRET_ACCESS_KEY=$(echo $AWS_SECRET_ACCESS_KEY)
           dvc pull data/dataset.csv.dvc
           cat data/dataset.csv.dvc  # the md5 shows which data version this run uses
 
