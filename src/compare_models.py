@@ -1,8 +1,11 @@
 """Compare models with 5-fold cross-validation repeated 5 times. Run: python -m src.compare_models
 Uses only the training part: the test set must not help choose the model."""
 import pandas as pd
-from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
+from sklearn.ensemble import ExtraTreesClassifier, HistGradientBoostingClassifier, RandomForestClassifier
 from sklearn.model_selection import RepeatedStratifiedKFold, cross_validate
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.svm import SVC
 
 from src import ROOT, TARGET, load_params
 from src.data.preprocess import clean
@@ -12,12 +15,17 @@ from src.train import build_model
 if __name__ == "__main__":
     p = load_params()
     train_df, _ = split(clean(pd.read_csv(ROOT / "data" / "dataset.csv"), p["preprocess"]), p["split"])
-    models = {
-        f"logistic regression C={c} sick_weight={w}": build_model({"C": c, "sick_weight": w, "max_iter": 1000})
-        for c in (0.03, 0.1, 1) for w in (1, 1.5, 2)
-    }
-    models["random forest"] = RandomForestClassifier(300, min_samples_leaf=5, random_state=0)
-    models["gradient boosting"] = HistGradientBoostingClassifier(learning_rate=0.05, random_state=0)
+    models = {}
+    for w in (1, 2):  # 2 = missing a sick patient costs twice as much, the same rule for every model
+        weights = {0: 1, 1: w}
+        models |= {
+            f"logistic regression C=1 sick_weight={w}": build_model({"C": 1, "sick_weight": w, "max_iter": 1000}),
+            f"logistic regression C=0.03 sick_weight={w}": build_model({"C": 0.03, "sick_weight": w, "max_iter": 1000}),
+            f"SVM sick_weight={w}": make_pipeline(StandardScaler(), SVC(C=0.5, class_weight=weights)),
+            f"random forest sick_weight={w}": RandomForestClassifier(300, min_samples_leaf=5, class_weight=weights, random_state=0, n_jobs=-1),
+            f"extra trees sick_weight={w}": ExtraTreesClassifier(300, min_samples_leaf=5, class_weight=weights, random_state=0, n_jobs=-1),
+            f"gradient boosting sick_weight={w}": HistGradientBoostingClassifier(learning_rate=0.05, class_weight=weights, random_state=0),
+        }
     cv = RepeatedStratifiedKFold(n_splits=5, n_repeats=5, random_state=0)
     scoring = ["accuracy", "recall", "precision", "f1"]
     rows = {}

@@ -24,7 +24,7 @@ The 3 presentation slides from S1 are in [docs/S1_slides.pptx](docs/S1_slides.pp
 ## 3. Why this dataset, and next steps
 - It's small and well known, with real missing values and real categorical columns. That makes every cleaning choice in the app visible.
 - **Preprocessing:** imputation (median, mean, mode, KNN, forward-fill or drop rows), encoding (one-hot, ordinal or frequency), choice of columns, and a stratified train/test split.
-- **Model:** logistic regression. `python -m src.compare_models` compares it with random forest and gradient boosting (see section 4).
+- **Model:** logistic regression. `python -m src.compare_models` compares it with SVM, random forest, extra trees and gradient boosting (see section 4).
 - **Metrics:** accuracy, F1 and recall.
 
 ## 4. The model
@@ -37,7 +37,7 @@ Models were compared with 5-fold cross-validation repeated 5 times, on the 242 t
 | Random forest | 79.7% | 75.0% | 80.0% |
 | Gradient boosting | 79.7% | 75.7% | 79.6% |
 
-We chose the second one: it misses fewer sick patients, and the price is more false alarms and slightly lower accuracy. On the 61 test patients it scores 85.3% accuracy and 100% recall (28 of 28 sick patients found, 9 false alarms). The test set is small, so the cross-validation recall of about 86% is the figure to expect on new patients.
+We chose the second one: it misses fewer sick patients, and the price is more false alarms and slightly lower accuracy. On the 61 test patients it scores 85.2% accuracy and 100% recall (28 of 28 sick patients found, 9 false alarms). The test set is small, so the cross-validation recall of about 86% is the figure to expect on new patients.
 
 ## Project layout
 ```
